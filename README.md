@@ -2,7 +2,7 @@
 
 ## Overview
 
-Selamat datang pada OCBC Technical Test.
+Selamat datang pada Frontend Technical Test.
 
 Tujuan dari test ini adalah untuk mengevaluasi kemampuan Anda dalam membangun aplikasi dengan memperhatikan:
 
@@ -16,6 +16,20 @@ Tujuan dari test ini adalah untuk mengevaluasi kemampuan Anda dalam membangun ap
 
 ---
 
+# "THE APP"
+
++ Use Node 20.20.* ++
++ Run the npm i and wait until the process finish.
++ Didalam aplikasi tersebut sudah terinstall beberapa depedencies, antara lain:
+  + Ant design
+  + Tailwind
+  + React redux
+  + Zod
+  + React hook form
+  + Jest
+
+---
+
 # Rules
 
 * Gunakan **React + TypeScript**
@@ -23,6 +37,7 @@ Tujuan dari test ini adalah untuk mengevaluasi kemampuan Anda dalam membangun ap
 * State management bebas (jika diperlukan)
 * Anda diperbolehkan menggunakan library pendukung sesuai kebutuhan.
 * Fokus pada kualitas kode daripada banyaknya fitur.
+
 
 ---
 
