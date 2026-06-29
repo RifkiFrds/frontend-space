@@ -206,6 +206,7 @@ Kami tidak mengharapkan test yang kompleks, namun test yang memiliki tujuan yang
 # Submission
 
 Silakan MR/PR ke repository GitHub yang tersedia.
+Dengan informasi yang deskriptif dan menjelaskan apa yang sedang di ajukan.
 
 ---
 
