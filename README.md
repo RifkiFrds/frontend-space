@@ -95,8 +95,8 @@ Ketika user memilih salah satu employee,
 
 Tampilkan detail menggunakan:
 
-* Modal
-  atau
+* Routing to the new page , Modal
+  atau dengan
 * Drawer
 
 Minimal informasi:
@@ -137,6 +137,7 @@ Minimal lakukan testing terhadap:
 Jika masih memiliki waktu, tambahkan fitur yang membantu seperti:
 
 * Sorting (A-Z / Z-A)
+* Action Plan pada table,(Update, Delete - dengan hanya memanfaatkan state management)
 
 ---
 
