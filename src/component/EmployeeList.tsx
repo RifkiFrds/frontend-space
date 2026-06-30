@@ -13,6 +13,7 @@ import DetailPage from './DetailPage';
 const EmployeeList = () => {
   const [listData, setListData] = useState([]);
   const [searchText, setSearchText] = useState('');
+  const [showModal, setShowModal] = useState(false);
 const dispatch = useAppDispatch();
 
 const selector = useAppSelector((state) => state.employee);
@@ -58,6 +59,7 @@ const selector = useAppSelector((state) => state.employee);
   }, [searchText]);
 const handleRowClick = (record: any) => {
     dispatch(setDetail(record));
+    setShowModal(true);
   };
 
   return (
@@ -65,8 +67,10 @@ const handleRowClick = (record: any) => {
       <div>Employee List</div>
       <SearchEmployeeInput text={searchText} setText={setSearchText} />
       <Table columns={employeeColumns} dataSource={selector.users} />
-      {selector.user && (
+      {showModal && (
         <Modal
+        
+        
           title="Employee Details"
           onCancel={() => dispatch(setUser(null))}
           footer={null}
