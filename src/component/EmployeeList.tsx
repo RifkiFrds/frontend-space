@@ -65,13 +65,14 @@ const handleRowClick = (record: any) => {
       <div>Employee List</div>
       <SearchEmployeeInput text={searchText} setText={setSearchText} />
       <Table columns={employeeColumns} dataSource={selector.users} />
-      <Modal
-        title="Employee Details"
-        onCancel={() => dispatch(setUser(null))}
-        footer={null}
-      >
-        { <DetailPage data={selector.user} />}
-      </Modal>
+      {selector.user && (
+        <Modal
+          title="Employee Details"
+          onCancel={() => dispatch(setUser(null))}
+          footer={null}
+        >
+          <DetailPage data={selector.user} /> 
+      </Modal>)}
     </div>
   );
 };
