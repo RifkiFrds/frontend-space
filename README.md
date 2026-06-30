@@ -37,7 +37,7 @@ Tujuan dari test ini adalah untuk mengevaluasi kemampuan Anda dalam membangun ap
 * State management bebas (jika diperlukan)
 * Anda diperbolehkan menggunakan library pendukung sesuai kebutuhan.
 * Fokus pada kualitas kode daripada banyaknya fitur.
-
+* Buatlah Branch dari main dengan peserta kalian masing-masing.
 
 ---
 
