@@ -1,238 +1,275 @@
 # Frontend Technical Test
 
-## Overview
+## 📋 Overview
 
-Selamat datang pada Frontend Technical Test.
+Pada sesi live coding ini, Anda diminta untuk membangun sebuah halaman galeri gambar yang menerapkan **Infinite Scroll** tanpa menggunakan library pihak ketiga.
 
-Tujuan dari test ini adalah untuk mengevaluasi kemampuan Anda dalam membangun aplikasi dengan memperhatikan:
-
-* React Fundamentals
-* Component Design
-* Code Structure
-* API Integration
-* Error Handling
-* Unit Testing
-* Clean Code
+Fokus utama dari soal ini adalah bagaimana Anda mendesain solusi yang bersih, reusable, dan mudah dipelihara.
 
 ---
 
-# "THE APP"
+# Objective
 
-+ Use Node 20.20.* ++
-+ Run the npm i and wait until the process finish.
-+ Didalam aplikasi tersebut sudah terinstall beberapa depedencies, antara lain:
-  + Ant design
-  + Tailwind
-  + React redux
-  + Zod
-  + React hook form
-  + Jest
+Buat sebuah halaman yang menampilkan daftar gambar menggunakan mekanisme **Infinite Scroll**.
 
----
-
-# Rules
-
-* Gunakan **React + TypeScript**
-* UI Library bebas (Ant Design, Material UI, Tailwind, dll.)
-* State management bebas (jika diperlukan)
-* Anda diperbolehkan menggunakan library pendukung sesuai kebutuhan.
-* Fokus pada kualitas kode daripada banyaknya fitur.
-
-
----
-
-# API
-
-Gunakan endpoint berikut:
-
-```
-https://dummyjson.com/users
-```
+Saat pengguna melakukan scroll hingga mendekati bagian bawah halaman, aplikasi harus secara otomatis mengambil data berikutnya dan menambahkan hasilnya ke daftar yang sudah ada.
 
 ---
 
 # Requirements
 
-## 1. Employee List
+## Functional Requirements
 
-Tampilkan daftar employee.
+### 1. Gallery Page
 
-Minimal informasi yang ditampilkan:
-
-* Avatar
-* Full Name
-* Email
-* Company
-
----
-
-## 2. Search Employee
-
-Tambahkan fitur pencarian berdasarkan nama.
-
-### Requirement
-
-* Search by name
-* Debounce minimal **500ms**
+- Buat satu halaman yang menampilkan daftar gambar.
+- Setiap item minimal menampilkan:
+  - Image
+  - Title
+- Layout bebas (Grid/List).
 
 ---
 
-## 3. Loading State
+### 2. Fetch Images
 
-Saat data sedang diambil dari API:
+Gunakan API berikut:
 
-* Jangan menampilkan halaman kosong.
-* Tampilkan loading indicator atau skeleton.
-
----
-
-## 4. Error State
-
-Apabila request gagal:
-
-Tampilkan halaman atau komponen error.
+```
+https://picsum.photos/v2/list?page=<page>&limit=<limit>
+```
 
 Contoh:
 
 ```
-Failed to fetch employee.
-
-[ Retry ]
+https://picsum.photos/v2/list?page=1&limit=10
 ```
 
-Tombol Retry harus melakukan request ulang.
+Aturan:
+
+- Maksimal mengambil **10–20 data** setiap request.
+- Tidak boleh mengambil seluruh data sekaligus.
+- Data berikutnya hanya diambil ketika diperlukan.
 
 ---
 
-## 5. Employee Detail
+### 3. Infinite Scroll
 
-Ketika user memilih salah satu employee,
+Halaman **tidak memiliki pagination**.
 
-Tampilkan detail menggunakan:
+Ketika user melakukan scroll hingga mendekati bagian bawah halaman:
 
-* Routing to the new page , Modal
-  atau dengan
-* Drawer
+- otomatis melakukan fetch data berikutnya
+- data baru ditambahkan ke list lama
+- posisi scroll tidak boleh kembali ke atas
 
-Minimal informasi:
+Contoh flow:
 
-* Photo
-* Full Name
-* Email
-* Phone Number
-* Address
-* Company
-
----
-
-## 6. Project Structure
-
-Pisahkan kode ke dalam folder yang sesuai.
-
-**Catatan**
-
-Business logic tidak boleh seluruhnya berada di `App.tsx`.
-
-API call sebaiknya dipisahkan ke dalam folder yang berbeda.
-
----
-
-## 7. Unit Testing
-
-Tambahkan minimal **2 Unit Test**.
-
-Minimal lakukan testing terhadap:
-
-> Tidak diwajibkan mencapai coverage tertentu. Fokus pada kualitas test dan pemahaman dasar testing.
-
----
-
-# Bonus (Opsional)
-
-Jika masih memiliki waktu, tambahkan fitur yang membantu seperti:
-
-* Sorting (A-Z / Z-A)
-* Action Plan pada table,(Update, Delete - dengan hanya memanfaatkan state management)
+```
+Load Page
+      │
+      ▼
+Fetch Page 1
+      │
+      ▼
+Render 10 Images
+      │
+      ▼
+User Scroll
+      │
+      ▼
+Reach Bottom
+      │
+      ▼
+Fetch Page 2
+      │
+      ▼
+Append Images
+      │
+      ▼
+User Scroll Again
+      │
+      ▼
+Fetch Page 3
+```
 
 ---
 
-# Technical Notes
+### 4. Custom Hook
 
-Boleh menggunakan:
+Seluruh logic infinite scroll harus dipisahkan dengan Tampilan UI ke dalam **Custom Hook**.
 
-* React Router
-* Axios / Fetch API
-* Redux Toolkit
-* React Hook Form
-* Zod
-* Ant Design
-* Material UI
-* Tailwind CSS
+Hook diharapkan menangani:
 
----
-
-# What We Assess
-
-## React Fundamentals
-
-* Functional Component
-* Hooks
-* State Management
-* Rendering
+- current page
+- loading state
+- error state
+- trigger fetch berikutnya
+- append data
+- hasMore (jika diperlukan)
 
 ---
 
-## Component Design
+### 5. Loading State
 
-Apakah component dipisahkan dengan baik.
+Saat proses fetch berlangsung:
 
----
-
-## TypeScript
-
-* Gunakan typing yang jelas
+- tampilkan loading indicator
+- hindari multiple request yang tidak diperlukan
 
 ---
 
-## Code Structure
+### 6. Error Handling
 
-* Folder rapi
-* Reusable Component
-* Separation of Concerns
+Jika request gagal:
 
----
-
-## API Integration
-
-* Service dipisahkan
-* Error Handling
-* Loading Handling
+- tampilkan informasi error
+- aplikasi tidak crash
 
 ---
 
-## Unit Testing
+## Technical Requirements
 
-Kami ingin melihat bahwa Anda memahami dasar-dasar testing pada React Component.
+### Wajib menggunakan
 
-Kami tidak mengharapkan test yang kompleks, namun test yang memiliki tujuan yang jelas.
-
----
-
-# Submission
-
-Silakan MR/PR ke repository GitHub yang tersedia.
-Dengan informasi yang deskriptif dan menjelaskan apa yang sedang di ajukan.
+- React
+- TypeScript
+- Functional Component
+- React Hooks
 
 ---
 
-# Notes
+### Tidak diperbolehkan menggunakan library Infinite Scroll
 
-Kami lebih menghargai:
+Contoh yang **tidak boleh digunakan**:
 
-* Kode yang bersih
-* Struktur project yang baik
-* Penamaan yang konsisten
-* Pemisahan business logic dan UI
-* Kemampuan menjelaskan keputusan teknis
+- react-infinite-scroll-component
+- react-window
+- react-virtualized
+- react-virtuoso
 
-dibandingkan jumlah fitur yang berhasil diselesaikan.
+Implementasi infinite scroll harus dibuat sendiri.
+
+---
+
+## Code Quality
+
+Perhatikan hal-hal berikut:
+
+- Separation of Concerns
+- Reusable Code
+- Readability
+- Maintainability
+- Type Safety
+- Clean Component Structure
+
+---
+
+## Bonus (Optional)
+
+Jika waktu masih tersedia, Anda dapat menambahkan salah satu atau beberapa fitur berikut.
+
+### Loading Skeleton
+
+Menampilkan skeleton saat data sedang dimuat.
+
+---
+
+### Image Lazy Loading
+
+Optimasi loading gambar.
+
+---
+
+### Retry Button
+
+Ketika request gagal.
+
+---
+
+### Debounce / Throttle
+
+Mengurangi trigger fetch yang berlebihan saat scroll.
+
+---
+
+### Intersection Observer
+
+Menggunakan Intersection Observer sebagai pengganti event `scroll`.
+
+---
+
+### Responsive Layout
+
+Layout tetap nyaman digunakan pada desktop maupun mobile.
+
+---
+
+## Hal yang Akan Dinilai
+
+### React
+
+- Pemahaman React Hooks
+- State Management
+- Component Design
+
+---
+
+### TypeScript
+
+- Typing
+- Interface
+- Generic (jika diperlukan)
+
+---
+
+### Async Programming
+
+- Fetch API
+- Promise Handling
+- Error Handling
+
+---
+
+### Infinite Scroll Implementation
+
+- Tidak terjadi duplicate request
+- Tidak fetch berkali-kali saat loading
+- Data tetap ter-append
+- Scroll tetap smooth
+
+---
+
+### Custom Hook Design
+
+- Reusable
+- Mudah dipahami
+- Tidak mencampur UI dengan business logic
+
+---
+
+### Code Quality
+
+- Struktur folder
+- Naming
+- Clean Code
+- Best Practice
+
+---
+
+## Yang Tidak Dinilai
+
+- Desain UI yang kompleks
+- Animasi
+- Styling yang mewah
+
+Fokus utama adalah implementasi React, TypeScript, dan kemampuan problem solving.
+
+---
+
+## Waktu Pengerjaan
+
+**60 menit**
+
+---
+
+Selamat mengerjakan!
