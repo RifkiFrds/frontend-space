@@ -1,8 +1,63 @@
 # Frontend Technical Test
 
+## Prerequisites
+
+Pastikan environment yang digunakan memenuhi requirement berikut:
+
+- **Node.js v20.20.2**
+- **npm** (mengikuti versi bawaan Node.js)
+
+> Disarankan menggunakan Node Version Manager (nvm) agar mudah berpindah versi Node.js.
+
+---
+
+## Installation
+
+Clone repository terlebih dahulu, kemudian jalankan:
+
+```bash
+npm install
+```
+
+atau
+
+```bash
+npm i
+```
+
+---
+
+## Windows Users
+
+Project ini dibuat menggunakan **Rolldown**. Jika Anda menggunakan Windows dan mengalami error saat proses instalasi dependency, lakukan langkah berikut:
+
+1. Hapus file `package-lock.json`
+
+2. Buka file `package.json`
+
+3. Hapus dependency berikut:
+
+```json
+"@rolldown/binding-darwin-x64"
+```
+
+4. Jalankan kembali instalasi dependency:
+
+```bash
+npm install
+```
+
+atau
+
+```bash
+npm i
+```
+
+---
+
 ## 📋 Overview
 
-Pada sesi live coding ini, Anda diminta untuk membangun sebuah halaman galeri gambar yang menerapkan **Infinite Scroll** tanpa menggunakan library pihak ketiga.
+Pada sesi technical test hari ini, Anda diminta untuk membangun sebuah halaman galeri gambar yang menerapkan **Infinite Scroll** tanpa menggunakan library pihak ketiga.
 
 Fokus utama dari soal ini adalah bagaimana Anda mendesain solusi yang bersih, reusable, dan mudah dipelihara.
 
