@@ -249,8 +249,7 @@ Mengurangi trigger fetch yang berlebihan saat scroll.
 
 ### Intersection Observer
 
-Bisa menggunakan Intersection Observer jika memahami, untuk sebagai pengganti event `scroll`.
-Jika tidak bisa, teman-teman bisa gunakan event scroll atau cara yang dirasa bisa teman-teman pakai.
+Bisa menggunakan Intersection Observer jika memahami, untuk sebagai pengganti event `scroll`. 
 
 ---
 
