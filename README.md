@@ -4,10 +4,9 @@
 
 Pastikan environment yang digunakan memenuhi requirement berikut:
 
-- **Node.js v20.20.2**
-- **npm** (mengikuti versi bawaan Node.js)
-
-> Disarankan menggunakan Node Version Manager (nvm) agar mudah berpindah versi Node.js.
+- Node.js **v20.20.2**
+- npm
+  > Disarankan menggunakan Node Version Manager (nvm) agar mudah berpindah versi Node.js.
 
 ---
 
@@ -29,45 +28,45 @@ npm i
 
 ## Windows Users
 
-Project ini dibuat menggunakan **Rolldown**. Jika Anda menggunakan Windows dan mengalami error saat proses instalasi dependency, lakukan langkah berikut:
+Jika Anda menggunakan Windows dan mengalami kendala saat proses instalasi dependency, lakukan langkah berikut:
 
 1. Hapus file `package-lock.json`
-
 2. Buka file `package.json`
-
-3. Hapus dependency berikut:
+3. Hapus dependency berikut apabila ada:
 
 ```json
 "@rolldown/binding-darwin-x64"
 ```
 
-4. Jalankan kembali instalasi dependency:
+4. Jalankan kembali:
 
 ```bash
 npm install
 ```
 
-atau
+---
+
+## Run Project
 
 ```bash
-npm i
+npm run dev
 ```
 
 ---
 
-## 📋 Overview
+## Overview
 
-Pada sesi technical test hari ini, Anda diminta untuk membangun sebuah halaman galeri gambar yang menerapkan **Infinite Scroll** tanpa menggunakan library pihak ketiga.
+Pada sesi technical test hari ini, Anda diminta untuk membangun sebuah aplikasi **Todo List** menggunakan **React** dan **TypeScript**.
 
-Fokus utama dari soal ini adalah bagaimana Anda mendesain solusi yang bersih, reusable, dan mudah dipelihara.
+Fokus utama dari soal ini bukan hanya menyelesaikan fitur CRUD, tetapi juga bagaimana Anda mendesain state, mengelola perubahan data, serta menghasilkan kode yang bersih, mudah dipelihara, dan scalable.
+
+Silakan jelaskan proses berpikir dan keputusan teknis Anda selama mengerjakan.
 
 ---
 
 # Objective
 
-Buat sebuah halaman yang menampilkan daftar gambar menggunakan mekanisme **Infinite Scroll**.
-
-Saat pengguna melakukan scroll hingga mendekati bagian bawah halaman, aplikasi harus secara otomatis mengambil data berikutnya dan menambahkan hasilnya ke daftar yang sudah ada.
+Bangun aplikasi Todo List yang mendukung operasi dasar CRUD serta fitur **Undo** dan **Redo**.
 
 ---
 
@@ -75,147 +74,143 @@ Saat pengguna melakukan scroll hingga mendekati bagian bawah halaman, aplikasi h
 
 ## Functional Requirements
 
-### 1. Gallery Page
+## 1. Display Todo List
 
-- Buat satu halaman yang menampilkan daftar gambar.
-- Setiap item minimal menampilkan:
-  - Image
-  - Title
-- Layout bebas (Grid/List).
+Tampilkan daftar Todo.
 
----
+Setiap Todo minimal memiliki:
 
-### 2. Fetch Images
-
-Gunakan API berikut:
-
-```
-https://picsum.photos/v2/list?page=<page>&limit=<limit>
-```
+- Title
+- Status (Completed / Incomplete)
 
 Contoh:
 
 ```
-https://picsum.photos/v2/list?page=1&limit=10
-```
-
-Aturan:
-
-- Maksimal mengambil **10–20 data** setiap request.
-- Tidak boleh mengambil seluruh data sekaligus.
-- Data berikutnya hanya diambil ketika diperlukan.
-
----
-
-### 3. Infinite Scroll
-
-Halaman **tidak memiliki pagination**.
-
-Ketika user melakukan scroll hingga mendekati bagian bawah halaman:
-
-- otomatis melakukan fetch data berikutnya
-- data baru ditambahkan ke list lama
-- posisi scroll tidak boleh kembali ke atas
-
-Contoh flow:
-
-```
-Load Page
-      │
-      ▼
-Fetch Page 1
-      │
-      ▼
-Render 10 Images
-      │
-      ▼
-User Scroll
-      │
-      ▼
-Reach Bottom
-      │
-      ▼
-Fetch Page 2
-      │
-      ▼
-Append Images
-      │
-      ▼
-User Scroll Again
-      │
-      ▼
-Fetch Page 3
+☐ Learn React
+☑ Learn TypeScript
+☐ Build Todo App
 ```
 
 ---
 
-### 4. Custom Hook
+## 2. Add Todo
 
-Seluruh logic infinite scroll harus dipisahkan dengan Tampilan UI ke dalam **Custom Hook**.
+User dapat menambahkan Todo baru.
 
-Hook diharapkan menangani:
-
-- current page
-- loading state
-- error state
-- trigger fetch berikutnya
-- append data
-- hasMore (jika diperlukan)
+- Todo tidak boleh kosong.
+- Setelah berhasil ditambahkan, input dapat dikosongkan kembali.
 
 ---
 
-### 5. Loading State
+## 3. Edit Todo
 
-Saat proses fetch berlangsung:
-
-- tampilkan loading indicator
-- hindari multiple request yang tidak diperlukan
+User dapat mengubah isi Todo yang sudah ada.
 
 ---
 
-### 6. Error Handling
+## 4. Delete Todo
 
-Jika request gagal:
+User dapat menghapus Todo.
 
-- tampilkan informasi error
-- aplikasi tidak crash
+---
+
+## 5. Toggle Complete
+
+User dapat mengubah status Todo menjadi:
+
+- Completed
+- Incomplete
+
+---
+
+## 6. Undo
+
+Sediakan tombol **Undo**.
+
+Undo harus mengembalikan aplikasi ke **state sebelumnya**, termasuk:
+
+- Add Todo
+- Edit Todo
+- Delete Todo
+- Toggle Complete
+
+Jika tidak ada history sebelumnya, tombol Undo dapat dinonaktifkan.
+
+---
+
+## 7. Redo
+
+Sediakan tombol **Redo**.
+
+Redo mengembalikan state yang sebelumnya telah di-Undo.
+
+Jika tidak ada history selanjutnya, tombol Redo dapat dinonaktifkan.
+
+---
+
+## 8. State Consistency
+
+Undo dan Redo harus selalu menghasilkan state yang konsisten.
+
+Contoh:
+
+```
+Initial
+
+↓
+
+Add A
+
+↓
+
+Add B
+
+↓
+
+Delete A
+
+↓
+
+Undo
+
+↓
+
+Undo
+
+↓
+
+Redo
+```
+
+State akhir harus sesuai dengan urutan perubahan yang dilakukan.
 
 ---
 
 ## Technical Requirements
 
-### Wajib menggunakan
+### Wajib menggunakan:
 
 - React
 - TypeScript
-- Functional Component
+- Functional Components
 - React Hooks
 
 ---
 
-### Tidak diperbolehkan menggunakan library Infinite Scroll
+### Tidak diperbolehkan menggunakan library tambahan untuk implementasi Undo/Redo.
 
-Contoh yang **tidak boleh digunakan**:
-
-- react-infinite-scroll-component
-- react-window
-- react-virtualized
-- react-virtuoso
-
-Implementasi infinite scroll harus dibuat sendiri.
-
----
+Implementasikan seluruh logic menggunakan React dan TypeScript.
 
 ## Code Quality
 
 Perhatikan hal-hal berikut:
 
-- Separation of Concerns
-- Reusable Code
 - Readability
 - Maintainability
+- Reusable Component
+- Separation of Concerns
 - Type Safety
-- Clean Component Structure
+- Immutability
 
 ---
 
@@ -223,39 +218,61 @@ Perhatikan hal-hal berikut:
 
 Jika waktu masih tersedia, Anda dapat menambahkan salah satu atau beberapa fitur berikut.
 
-### Loading Skeleton
+## 1. Custom Hook
 
-Menampilkan skeleton saat data sedang dimuat.
+Pisahkan logic Undo/Redo menjadi custom hook.
 
----
+Contoh:
 
-### Image Lazy Loading
-
-Optimasi loading gambar.
-
----
-
-### Retry Button
-
-Ketika request gagal.
+```ts
+const { state, undo, redo, canUndo, canRedo, commit } = useUndo();
+```
 
 ---
 
-### Debounce / Throttle
+## 2. Local Storage
 
-Mengurangi trigger fetch yang berlebihan saat scroll.
-
----
-
-### Intersection Observer
-
-Bisa menggunakan Intersection Observer jika memahami, untuk sebagai pengganti event `scroll`. 
+Persist Todo sehingga tetap tersedia setelah browser di-refresh.
 
 ---
 
-### Responsive Layout
+## 3. Search Todo
 
-Layout tetap nyaman digunakan pada desktop maupun mobile.
+Tambahkan fitur pencarian Todo.
+
+---
+
+## 4. Filter
+
+Tambahkan filter:
+
+- All
+- Active
+- Completed
+
+---
+
+## 5. Clear Completed
+
+Tambahkan tombol untuk menghapus seluruh Todo yang telah selesai.
+
+---
+
+## 6. Keyboard Shortcut
+
+Contoh:
+
+```
+Ctrl + Z
+```
+
+Undo
+
+```
+Ctrl + Y
+```
+
+Redo
 
 ---
 
@@ -273,41 +290,33 @@ Layout tetap nyaman digunakan pada desktop maupun mobile.
 
 - Typing
 - Interface
-- Generic (jika diperlukan)
+- Type Safety
 
 ---
 
-### Async Programming
+## State Management
 
-- Fetch API
-- Promise Handling
-- Error Handling
-
----
-
-### Infinite Scroll Implementation
-
-- Tidak terjadi duplicate request
-- Tidak fetch berkali-kali saat loading
-- Data tetap ter-append
-- Scroll tetap smooth
+- Update State
+- Immutable Update
+- State Consistency
 
 ---
 
-### Custom Hook Design
+### Problem Solving
 
-- Reusable
-- Mudah dipahami
-- Tidak mencampur UI dengan business logic
+- Implementasi Undo/Redo
+- Penanganan edge case
+- Struktur solusi
 
 ---
 
 ### Code Quality
 
-- Struktur folder
 - Naming
-- Clean Code
-- Best Practice
+- Folder Structure
+- Reusability
+- Maintainability
+- Separation of Concerns
 
 ---
 
@@ -317,13 +326,20 @@ Layout tetap nyaman digunakan pada desktop maupun mobile.
 - Animasi
 - Styling yang mewah
 
-Fokus utama adalah implementasi React, TypeScript, dan kemampuan problem solving.
-
 ---
 
 ## Waktu Pengerjaan
 
-**60 menit**
+**45 menit**
+
+---
+
+### Catatan
+
+- Fokus utama adalah kualitas implementasi, bukan tampilan UI.
+- Anda bebas menentukan struktur project dan pendekatan implementasi.
+- Jika terdapat asumsi tertentu dalam solusi Anda, silakan jelaskan kepada interviewer.
+- Selama sesi live coding, interviewer dapat mengajukan pertanyaan lanjutan mengenai keputusan desain dan implementasi yang dipilih.
 
 ---
 
